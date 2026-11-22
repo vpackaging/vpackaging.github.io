@@ -128,7 +128,7 @@ body.home{background:var(--board)}
 .paper{fill:#fff;opacity:0}
 .guides line,.guides circle{fill:none;stroke:var(--guide);stroke-width:3;opacity:.55;stroke-dasharray:2400;stroke-dashoffset:2400}
 .ol{fill:none;stroke:var(--ink);stroke-width:5;stroke-dasharray:9000;stroke-dashoffset:9000}
-.fill{opacity:0}.fill.g{fill:#41AB4D}.fill.r{fill:#C6312C}
+.fill{opacity:0}.fill.g{fill:#40982A}.fill.r{fill:#CC0C07}
 .an{fill:#fff;stroke:var(--guide);stroke-width:4;opacity:0}
 .dl{fill:none;stroke:var(--die);stroke-width:8;stroke-dasharray:0 1;opacity:0}
 .hole{fill:none;stroke:var(--die);stroke-width:4;stroke-dasharray:16 14;opacity:0}
