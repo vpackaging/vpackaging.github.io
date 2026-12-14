@@ -408,3 +408,18 @@ html:not(.offset-on) [data-offset]{display:none!important}
 .yt-row figure{margin:0}.yt-row .yt9{max-width:none}
 .yt-row figcaption{margin-top:12px;font-size:14px;color:#5B6573;text-align:center;line-height:1.5}.yt-row figcaption b{display:block;color:#252F3F;font-size:15px}
 @media(max-width:640px){.yt-row{grid-template-columns:minmax(0,280px)}}
+
+/* ===== ปุ่มแชร์หน้านี้ ===== */
+.shr{padding:28px 22px;background:#fff;border-top:1px solid #E6E9E4}
+.shr-in{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px}
+.shr-t{font:600 16px 'Prompt','Noto Sans Thai',sans-serif;color:#17211D}
+.shr-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.shr-b a,.shr-b button{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 16px;border-radius:999px;border:1.5px solid #E2E7DF;background:#fff;color:#17211D;font:500 14.5px 'Noto Sans Thai',sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,background .2s,border-color .2s,color .2s}
+.shr-b svg{width:20px;height:20px;flex:none}
+.shr-line svg{color:#06C755}.shr-fb svg{color:#1877F2}.shr-cp svg,.shr-more svg{color:#2F7A25}
+.shr-line:hover{background:#06C755;border-color:#06C755;color:#fff}.shr-line:hover svg{color:#fff}
+.shr-fb:hover{background:#1877F2;border-color:#1877F2;color:#fff}.shr-fb:hover svg{color:#fff}
+.shr-cp:hover,.shr-more:hover{background:#E8F6E1;border-color:#CBEBBF}
+.shr-b a:active,.shr-b button:active{transform:scale(.96)}
+.shr-cp.ok{background:#2F7A25;border-color:#2F7A25;color:#fff}.shr-cp.ok svg{color:#fff}
+@media(max-width:560px){.shr{padding:22px 14px}.shr-b a,.shr-b button{padding:8px 13px;font-size:14px}}

@@ -159,3 +159,35 @@ document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.ta
  try{if(q)sessionStorage.setItem('offset','1')}catch(e){}
  var on=CFG.offset||q;try{on=on||sessionStorage.getItem('offset')=='1'}catch(e){}
  if(on)document.documentElement.classList.add('offset-on')})();
+
+/* ปุ่มแชร์หน้านี้ (LINE / Facebook / คัดลอกลิงก์ / แชร์ของมือถือ) — วางก่อนท้ายเว็บทุกหน้า ยกเว้นหน้าติดต่อ ขอราคา 404 */
+(function(){
+ var pg=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+ if(/^(contact|quote|404)\.html$/.test(pg))return;
+ var ft=document.getElementById('ft');if(!ft)return;
+ var og=document.querySelector('meta[property="og:url"]');
+ var url=(og&&og.content)||location.href.split('#')[0],
+     ttl=document.title,u=encodeURIComponent(url);
+ var I={
+  line:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8zM8.6 13.4H6.6a.5.5 0 0 1-.5-.5V9a.5.5 0 0 1 1 0v3.4h1.5a.5.5 0 0 1 0 1zm2-.5a.5.5 0 0 1-1 0V9a.5.5 0 0 1 1 0zm4.8 0a.5.5 0 0 1-.9.3l-2-2.7v2.4a.5.5 0 0 1-1 0V9a.5.5 0 0 1 .9-.3l2 2.7V9a.5.5 0 0 1 1 0zm3.2-2.5a.5.5 0 0 1 0 1h-1.5v1h1.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5V9c0-.3.2-.5.5-.5h2a.5.5 0 0 1 0 1h-1.5v1z"/></svg>',
+  fb:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
+  more:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg>'};
+ var s=document.createElement('section');s.className='shr';s.setAttribute('aria-label','แชร์หน้านี้');
+ s.innerHTML='<div class="shr-in"><span class="shr-t">บอกต่อเพื่อนๆ แชร์หน้านี้</span><div class="shr-b">'+
+  '<a class="shr-line" href="https://social-plugins.line.me/lineit/share?url='+u+'" target="_blank" rel="noopener">'+I.line+'<span>LINE</span></a>'+
+  '<a class="shr-fb" href="https://www.facebook.com/sharer/sharer.php?u='+u+'" target="_blank" rel="noopener">'+I.fb+'<span>Facebook</span></a>'+
+  '<button type="button" class="shr-cp">'+I.link+'<span>คัดลอกลิงก์</span></button>'+
+  (navigator.share?'<button type="button" class="shr-more">'+I.more+'<span>แชร์อื่นๆ</span></button>':'')+
+  '</div></div>';
+ var bd=document.querySelectorAll('section.band'),at=bd.length?bd[bd.length-1]:ft;
+ at.parentNode.insertBefore(s,at);
+ var cp=s.querySelector('.shr-cp'),lb=cp.querySelector('span');
+ function ok(){cp.classList.add('ok');lb.textContent='คัดลอกแล้ว ✓';setTimeout(function(){cp.classList.remove('ok');lb.textContent='คัดลอกลิงก์'},2000)}
+ cp.addEventListener('click',function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,fb2)}else fb2();
+  function fb2(){var a=document.createElement('textarea');a.value=url;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+ });
+ var mo=s.querySelector('.shr-more');
+ if(mo)mo.addEventListener('click',function(){navigator.share({title:ttl,url:url}).catch(function(){})});
+})();
