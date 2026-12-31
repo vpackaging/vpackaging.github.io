@@ -441,3 +441,29 @@ html:not(.offset-on) [data-offset]{display:none!important}
 html a.btn[href*="line.me"],html .btn.r.fl{background:#347F22;border-color:#347F22}
 @media(hover:hover){html a.btn[href*="line.me"]:hover,html .btn.r.fl:hover{background:#2B6B1C;border-color:#2B6B1C;color:#fff}}
 html .btn.r.fl{box-shadow:0 8px 20px rgba(52,127,34,.35)}
+
+/* ===== หน้าเกี่ยวกับเรา: เส้นทางของเรา + ขั้นตอนการทำงาน (31/12/2569) ===== */
+.tl{margin-top:40px}
+.tl-h{font-size:24px;margin:0 0 18px}
+.tl ol{list-style:none;margin:0;padding:0;position:relative}
+.tl ol::before{content:"";position:absolute;left:58px;top:8px;bottom:8px;width:2px;background:#CFE6C8}
+.tl li{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;padding:0 0 22px}
+.tl li::before{content:"";position:absolute;left:52px;top:9px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #40982A;box-sizing:border-box}
+.tl li:last-child::before{background:#40982A}
+.tl-y{font:700 18px var(--f-head);color:#347F22;line-height:1.6}
+.tl li b{display:block;font-weight:600;color:#1C2228;line-height:1.5}
+.tl li p{margin:2px 0 0;font-size:15.5px;color:#4A545D}
+.pr-lead{max-width:640px}
+.pr{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:none}
+.pr li{position:relative;background:#fff;border:1px solid #E2E7DF;border-radius:16px;padding:22px 22px 20px}
+.pr-n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#E8F6E1;color:#347F22;font:700 17px var(--f-head);margin-bottom:10px}
+.pr li b{display:block;font:600 18px var(--f-head);color:#1C2228}
+.pr li p{margin:6px 0 0;font-size:15.5px;color:#4A545D;line-height:1.6}
+.qa{margin-top:28px;background:#F2F7F0;border-radius:18px;padding:26px 28px}
+.qa h3{margin:0 0 8px;font-size:22px}
+.qa-q{font:600 19px var(--f-head);color:#347F22;margin:0 0 14px}
+.qa ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.qa li{position:relative;padding-left:30px;font-size:16px;color:#1C2228}
+.qa li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:#40982A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+@media(max-width:900px){.pr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pr{grid-template-columns:1fr}.qa ul{grid-template-columns:1fr}.qa{padding:22px 18px}.tl ol::before{left:6px}.tl li{grid-template-columns:1fr;gap:0;padding-left:30px}.tl li::before{left:0;top:5px}.tl-y{font-size:16px;line-height:1.4}}
