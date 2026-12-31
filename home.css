@@ -269,3 +269,30 @@ html .mocks figcaption{position:absolute;left:12px;bottom:10px;margin:0;padding:
  .backing>.stk{flex:0 0 78%;scroll-snap-align:center;padding:10px}
  .swipe-hint{display:flex;align-items:center;gap:6px;justify-content:flex-end;font-size:13px;color:var(--ink-2);margin:10px 4px 0}
 }
+
+
+/* ===== ปีใหม่ 2570 · สีแห่งปี Aqua Splash (ซ่อนเองหลัง 31/01/2570) ===== */
+.nybar{background:#62CCC6;color:#0B3D3B;font-size:14.5px;line-height:1.4}
+.nybar-in{max-width:1120px;margin:auto;padding:9px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;text-align:center}
+.nybar b{font-family:var(--f-head);font-weight:700}
+.nybar-dot{width:10px;height:10px;border-radius:50%;background:#CC0C07;flex:none}
+.nybar-h{color:#0B3D3B;opacity:.85}
+@media(max-width:640px){.nybar{font-size:13.5px}.nybar-in{padding:8px 14px}.nybar-h{flex-basis:100%}}
+.aq{position:relative;width:100%;max-width:520px;aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle at 50% 45%,#DDF4F2 0 58%,transparent 59%);display:grid;place-items:center}
+.aq-c,.aq-r,.aq-a{position:absolute;box-shadow:0 18px 36px rgba(11,61,59,.22);font-family:var(--f-head);color:#0B3D3B}
+.aq-c{left:4%;top:16%;width:42%;aspect-ratio:1;border-radius:50%;background:#fff;padding:4%;box-sizing:border-box;outline:3px dashed #CC0C07;outline-offset:6px}
+.aq-c span,.aq-c small{display:block;text-align:center}
+.aq-c{display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle,#62CCC6 0 64%,#fff 65%)}
+.aq-c span{font-weight:800;font-size:clamp(20px,2.4vw,32px);line-height:1.05}
+.aq-c small{font-size:clamp(10px,1vw,13px);font-weight:600;margin-top:4px}
+.aq-r{right:6%;top:10%;width:46%;aspect-ratio:3/2;border-radius:22px;background:#0E6E6B;color:#fff;padding:5%;box-sizing:border-box;transform:rotate(-5deg);display:flex;flex-direction:column;justify-content:space-between}
+.aq-r b{font-weight:800;font-size:clamp(20px,2.4vw,32px);line-height:1.1}
+.aq-r i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:6px;background:#62CCC6}
+.aq-r i:nth-of-type(2){background:#fff}.aq-r i:nth-of-type(3){background:#40982A}
+.aq-a{right:16%;bottom:6%;width:34%;aspect-ratio:3/4;border-radius:90px 90px 20px 20px;background:#fff;padding:4%;box-sizing:border-box;transform:rotate(5deg);display:flex}
+.aq-a div{flex:1;border-radius:80px 80px 12px 12px;background:linear-gradient(180deg,#62CCC6 0 60%,#fff 60%);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:8%}
+.aq-a b{font-weight:800;font-size:clamp(16px,1.8vw,24px)}.aq-a small{font-size:clamp(10px,1vw,13px);font-weight:600}
+.aq-tag{position:absolute;left:2%;bottom:3%;background:#fff;color:#0B3D3B;border-radius:999px;padding:6px 14px;font:600 13px var(--f-body);box-shadow:0 6px 16px rgba(11,61,59,.15)}
+.aq-d{display:flex;gap:6px}.aq-r .aq-d i{margin:0}
+.aq-a{right:12%;bottom:12%}
+@media(max-width:640px){.aq-tag{font-size:12px;padding:5px 12px}}
