@@ -238,3 +238,34 @@ html .mocks figcaption{position:absolute;left:12px;bottom:10px;margin:0;padding:
 @media(max-width:600px){html .mocks figcaption{font-size:12px;left:8px;bottom:6px;padding:2px 8px}}
 .shapes button{min-width:36px}
 .offset-on .qb.b4::before{background:#FFD400}.offset-on .qb.b3::before{background:#1C2228}
+
+/* ===== ปรับปรุงหน้าแรก 31/12/2569 ===== */
+/* หัวข้อสไลด์ 2-3 เปลี่ยนเป็น H2 (หน้ามี H1 เดียว) แต่หน้าตาเท่าเดิม */
+.hero2 .sl .hl{font-size:clamp(34px,4.4vw,54px);line-height:1.22;letter-spacing:-.025em;margin:0;padding-top:.22em;max-width:640px}
+.hero2 .sl .hl::after{margin:12px 0 0}
+@media(max-width:980px){.hero2 .sl .hl{max-width:none}}
+/* ปุ่มเล่นอีกครั้ง: ย้ายไปมุมภาพวงกลม */
+.hero2 .s1 .replay{position:absolute;top:auto;right:0;bottom:96px}
+/* ปุ่มในสไลด์มีระยะห่าง ไม่ชนกัน */
+.hero2 .sl>div>.btn{margin:0 10px 10px 0}
+@media(max-width:980px){
+ /* มือถือ/แท็บเล็ต: สไลด์ที่ไม่ได้แสดงไม่กินพื้นที่ ไม่มีช่องว่างโล่ง */
+ html .hero2 .sl:not(.on){display:none}
+ html .hero2 .sl.on{padding-bottom:104px}
+ .hero2 .s1 .replay{bottom:88px}
+}
+/* ปุ่มตัวเลือกในส่วนลองปั๊ม กดง่ายขึ้นบนจอสัมผัส */
+@media(pointer:coarse){.coat button,.press button,.size input{min-height:44px}.shapes button{height:44px}}
+/* ผลงาน: รูปที่ 6 ไม่ครอปโค้งบนจนตัดตัวงาน */
+.stk:nth-child(6) .cut,.stk:nth-child(6) img{border-radius:22px}
+
+.swipe-hint{display:none}
+/* มือถือ: การ์ดระบบพิมพ์ และผลงาน ปัดดูทางข้าง (หน้าไม่ยาวเกิน) */
+@media(max-width:760px){
+ .qbs,.backing{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:14px;margin-left:-4px;margin-right:-4px;padding-bottom:6px}
+ .qbs::-webkit-scrollbar,.backing::-webkit-scrollbar{display:none}
+ .qbs>*{flex:0 0 84%;scroll-snap-align:start}
+ .backing{padding:20px 18px 22px}
+ .backing>.stk{flex:0 0 78%;scroll-snap-align:center;padding:10px}
+ .swipe-hint{display:flex;align-items:center;gap:6px;justify-content:flex-end;font-size:13px;color:var(--ink-2);margin:10px 4px 0}
+}
