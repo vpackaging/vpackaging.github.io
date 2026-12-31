@@ -192,3 +192,10 @@ document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.ta
  var mo=s.querySelector('.shr-more');
  if(mo)mo.addEventListener('click',function(){navigator.share({title:ttl,url:url}).catch(function(){})});
 })();
+
+/* Cloudflare Web Analytics — นับจำนวนผู้เข้าชม (ไม่ใช้คุกกี้) */
+(function(){if(location.hostname.indexOf('vpackaging.net')<0)return;
+ var s=document.createElement('script');s.type='module';s.defer=true;
+ s.src='https://static.cloudflareinsights.com/beacon.min.js';
+ s.setAttribute('data-cf-beacon','{"token": "95ea37fbc4d64ac2a1a485d15d63369d"}');
+ document.body.appendChild(s)})();
